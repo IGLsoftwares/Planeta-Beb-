@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planeta Bebê - Roupas Exclusivas para Bebês | Algodão Orgânico</title>
+<meta name="description" content="Planeta Bebê: loja premium de roupas para bebês com algodão orgânico. Bodies, conjuntos, pijamas e saída maternidade. Frete grátis e troca fácil.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #FF9EB5;
+  --primary-dark: #FF7A9C;
+  --secondary: #A7D8F0;
+  --secondary-dark: #7BC4E8;
+  --accent: #FFE4A6;
+  --accent-dark: #FFD271;
+  --mint: #B8E6D5;
+  --lavender: #D4C5F9;
+  --text-dark: #3A3A3A;
+  --text-light: #6B6B6B;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--text-dark);
+  background: #FFFDF9;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Quicksand', sans-serif;
+}
+
+.hero-bg {
+  background: linear-gradient(135deg, #FFF0F5 0%, #E8F7FF 50%, #FFF8E8 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  background: white;
+  border-radius: 100px;
+  opacity: 0.6;
+  animation: float 20s infinite ease-in-out;
+}
+
+.cloud:before, .cloud:after {
+  content: '';
+  position: absolute;
+  background: white;
+  border-radius: 100px;
+}
+
+.cloud1 {
+  width: 100px;
+  height: 40px;
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.cloud1:before {
+  width: 50px;
+  height: 50px;
+  top: -25px;
+  left: 15px;
+}
+
+.cloud1:after {
+  width: 60px;
+  height: 40px;
+  top: -15px;
+  right: 15px;
+}
+
+.cloud2 {
+  width: 80px;
+  height: 30px;
+  top: 60%;
+  right: 15%;
+  animation-delay: 5s;
+}
+
+.cloud2:before {
+  width: 40px;
+  height: 40px;
+  top: -20px;
+  left: 10px;
+}
+
+.star {
+  position: absolute;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+.star:nth-child(even) {
+  animation-delay: 1.5s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-20px) translateX(10px); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.product-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(255, 158, 181, 0.2);
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.08);
+}
+
+.product-image {
+  transition: transform 0.6s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 158, 181, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 158, 181, 0.4);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(167, 216, 240, 0.3);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(167, 216, 240, 0.4);
+}
+
+.category-card {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-5px) scale(1.03);
+}
+
+.category-card:hover .category-icon {
+  transform: rotate(10deg) scale(1.1);
+}
+
+.category-icon {
+  transition: transform 0.3s ease;
+}
+
+.badge-float {
+  animation: float-badge 3s ease-in-out infinite;
+}
+
+@keyframes float-badge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.cart-badge {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.modal {
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.benefit-card {
+  transition: all 0.3s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+}
+
+.benefit-card:hover .benefit-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.benefit-icon {
+  transition: transform 0.3s ease;
+}
+
+.testimonial-card {
+  transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.whatsapp-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 40;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.loading-skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.toast {
+  animation: slideInRight 0.3s ease, slideOutRight 0.3s ease 2.7s;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+}
+
+.quantity-btn {
+  transition: all 0.2s ease;
+}
+
+.quantity-btn:active {
+  transform: scale(0.9);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+.mobile-menu {
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+  .hero-bg h1 {
+    font-size: 2rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos%20da%20Planeta%20Bebê" target="_blank" class="whatsapp-btn bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition-all">
+  <i class="fab fa-whatsapp text-3xl"></i>
+</a>
+
+<!-- Header -->
+<header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+  <div class="bg-gradient-to-r from-pink-100 via-blue-50 to-yellow-100 py-2">
+    <div class="container mx-auto px-4 text-center text-sm font-medium text-gray-700">
+      <i class="fas fa-truck-fast mr-2"></i>Frete Grátis para compras acima de R$ 199 | 
+      <i class="fas fa-gift ml-2 mr-2"></i>Parcele em até 6x sem juros
+    </div>
+  </div>
+  
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between py-4">
+      <!-- Logo -->
+      <div class="flex items-center gap-2">
+        <button id="mobileMenuBtn" class="lg:hidden text-gray-700 text-xl mr-2">
+          <i class="fas fa-bars"></i>
+        </button>
+        <a href="#" class="flex items-center gap-2">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-300 to-pink-400 flex items-center justify-center">
+            <i class="fas fa-baby text-white text-xl"></i>
+          </div>
+          <div>
+            <h1 class="font-display font-bold text-2xl text-gray-800">Planeta Bebê</h1>
+            <p class="text-xs text-pink-400 -mt-1">amor em cada detalhe</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Navigation Desktop -->
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="#inicio" class="nav-link font-medium text-gray-700 hover:text-pink-400">Início</a>
+        <a href="#categorias" class="nav-link font-medium text-gray-700 hover:text-pink-400">Categorias</a>
+        <a href="#produtos" class="nav-link font-medium text-gray-700 hover:text-pink-400">Produtos</a>
+        <a href="#sobre" class="nav-link font-medium text-gray-700 hover:text-pink-400">Sobre</a>
+        <a href="#depoimentos" class="nav-link font-medium text-gray-700 hover:text-pink-400">Depoimentos</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-4">
+        <button id="searchBtn" class="text-gray-700 hover:text-pink-400 text-xl transition-colors">
+          <i class="fas fa-search"></i>
+        </button>
+        <button id="cartBtn" class="relative text-gray-700 hover:text-pink-400 text-xl transition-colors">
+          <i class="fas fa-shopping-bag"></i>
+          <span id="cartCount" class="cart-badge absolute -top-2 -right-2 bg-pink-400 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div id="searchBar" class="hidden border-t border-gray-100 py-4 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="flex gap-2">
+        <input type="text" id="searchInput" placeholder="Buscar bodies, conjuntos, acessórios..." class="flex-1 px-4 py-3 rounded-full border border-gray-200 focus:outline-none focus:border-pink-300 focus:ring-2 focus:ring-pink-100">
+        <button class="btn-primary text-white px-8 py-3 rounded-full font-semibold">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="mobile-menu fixed top-0 left-0 w-80 h-full bg-white z-50 shadow-2xl lg:hidden">
+  <div class="p-6">
+    <div class="flex items-center justify-between mb-8">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-pink-300 to-pink-400 flex items-center justify-center">
+          <i class="fas fa-baby text-white"></i>
+        </div>
+        <h2 class="font-display font-bold text-xl">Planeta Bebê</h2>
+      </div>
+      <button id="closeMobileMenu" class="text-2xl text-gray-600">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="space-y-4">
+      <a href="#inicio" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-pink-50 font-medium text-gray-700"><i class="fas fa-home mr-3 text-pink-400"></i>Início</a>
+      <a href="#categorias" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-pink-50 font-medium text-gray-700"><i class="fas fa-tags mr-3 text-blue-400"></i>Categorias</a>
+      <a href="#produtos" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-pink-50 font-medium text-gray-700"><i class="fas fa-star mr-3 text-yellow-400"></i>Produtos</a>
+      <a href="#sobre" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-pink-50 font-medium text-gray-700"><i class="fas fa-heart mr-3 text-pink-400"></i>Sobre</a>
+      <a href="#depoimentos" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-pink-50 font-medium text-gray-700"><i class="fas fa-comments mr-3 text-green-400"></i>Depoimentos</a>
+    </nav>
+  </div>
+</div>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobileMenuOverlay" class="hidden fixed inset-0 bg-black/50 z-40 lg:hidden"></div>
+
+<!-- Hero Section -->
+<section id="inicio" class="hero-bg py-16 md:py-24 relative">
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="star text-yellow-300 text-2xl" style="top: 15%; left: 20%;">★</div>
+  <div class="star text-pink-300 text-xl" style="top: 25%; right: 25%;">★</div>
+  <div class="star text-blue-300 text-lg" style="top: 70%; left: 15%;">★</div>
+  <div class="star text-yellow-300 text-xl" style="top: 80%; right: 20%;">★</div>
+  
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="fade-in-up">
+        <div class="inline-block bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full mb-4">
+          <span class="text-pink-500 font-semibold text-sm"><i class="fas fa-sparkles mr-2"></i>Nova Coleção Primavera</span>
+        </div>
+        <h2 class="font-display font-bold text-4xl md:text-6xl text-gray-800 mb-6 leading-tight">
+          Roupinhas que abraçam<br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-pink-500">com muito carinho</span>
+        </h2>
+        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+          Descubra peças únicas em algodão orgânico, pensadas para o conforto e segurança do seu bebê. Qualidade premium que você pode sentir.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#produtos" class="btn-primary text-white px-8 py-4 rounded-full font-semibold inline-flex items-center gap-2">
+            <i class="fas fa-shopping-bag"></i> Conheça a Coleção
+          </a>
+          <button id="sizeGuideBtn" class="bg-white text-gray-700 px-8 py-4 rounded-full font-semibold inline-flex items-center gap-2 hover:bg-gray-50 transition-all shadow-md">
+            <i class="fas fa-ruler"></i> Guia de Tamanhos
+          </button>
+        </div>
+        <div class="flex items-center gap-6 mt-8">
+          <div class="flex -space-x-3">
+            <img src="https://i.pravatar.cc/40?img=1" class="w-10 h-10 rounded-full border-2 border-white" alt="Cliente">
+            <img src="https://i.pravatar.cc/40?img=5" class="w-10 h-10 rounded-full border-2 border-white" alt="Cliente">
+            <img src="https://i.pravatar.cc/40?img=9" class="w-10 h-10 rounded-full border-2 border-white" alt="Cliente">
+          </div>
+          <div>
+            <div class="flex text-yellow-400 text-sm mb-1">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="text-sm text-gray-600 font-medium">+2.500 mamães satisfeitas</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="relative">
+        <div class="badge-float absolute -top-4 -left-4 bg-white rounded-2xl shadow-xl p-4 z-20">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+              <i class="fas fa-leaf text-green-600 text-xl"></i>
+            </div>
+            <div>
+              <p class="font-bold text-gray-800">100% Orgânico</p>
+              <p class="text-xs text-gray-500">Certificado GOTS</p>
+            </div>
+          </div>
+        </div>
+        <div class="badge-float absolute -bottom-4 -right-4 bg-white rounded-2xl shadow-xl p-4 z-20" style="animation-delay: 1s;">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center">
+              <i class="fas fa-truck-fast text-pink-600 text-xl"></i>
+            </div>
+            <div>
+              <p class="font-bold text-gray-800">Frete Grátis</p>
+              <p class="text-xs text-gray-500">acima de R$ 199</p>
+            </div>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1522771930-78848d9293e8?w=600&h=700&fit=crop" alt="Bebê com roupa Planeta Bebê" class="rounded-3xl shadow-2xl w-full">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categorias -->
+<section id="categorias" class="py-16 md:py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12">
+      <span class="inline-block bg-pink-100 text-pink-600 px-4 py-2 rounded-full text-sm font-semibold mb-4">Nossas Categorias</span>
+      <h3 class="font-display font-bold text-3xl md:text-4xl text-gray-800 mb-4">Explore por Categoria</h3>
+      <p class="text-gray-600 max-w-2xl mx-auto">Encontre a peça perfeita para cada momento especial do seu pequeno</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+      <div class="category-card bg-gradient-to-br from-pink-50 to-pink-100 rounded-3xl p-6 text-center" data-category="bodies">
+        <div class="category-icon w-20 h-20 mx-auto bg-white rounded-2xl flex items-center justify-center mb-4 shadow-md">
+          <i class="fas fa-shirt text-4xl text-pink-400"></i>
+        </div>
+        <h4 class="font-display font-bold text-lg text-gray-800 mb-1">Bodies</h4>
+        <p class="text-sm text-gray-600">24 produtos</p>
+      </div>
+
+      <div class="category-card bg-gradient-to-br from-blue-50 to-blue-100 rounded-3xl p-6 text-center" data-category="conjuntos">
+        <div class="category-icon w-20 h-20 mx-auto bg-white rounded-2xl flex items-center justify-center mb-4 shadow-md">
+          <i class="fas fa-child text-4xl text-blue-400"></i>
+        </div>
+        <h4 class="font-display font-bold text-lg text-gray-800 mb-1">Conjuntos</h4>
+        <p class="text-sm text-gray-600">18 produtos</p>
+      </div>
+
+      <div class="category-card bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-3xl p-6 text-center" data-category="pijamas">
+        <div class="category-icon w-20 h-20 mx-auto bg-white rounded-2xl flex items-center justify-center mb-4 shadow-md">
+          <i class="fas fa-moon text-4xl text-yellow-500"></i>
+        </div>
+        <h4 class="font-display font-bold text-lg text-gray-800 mb-1">Pijamas</h4>
+        <p class="text-sm text-gray-600">15 produtos</p>
+      </div>
+
+      <div class="category-card bg-gradient-to-br from-green-50 to-green-100 rounded-3xl p-6 text-center" data-category="acessorios">
+        <div class="category-icon w-20 h-20 mx-auto bg-white rounded-2xl flex items-center justify-center mb-4 shadow-md">
+          <i class="fas fa-hat-cowboy text-4xl text-green-500"></i>
+        </div>
+        <h4 class="font-display font-bold text-lg text-gray-800 mb-1">Acessórios</h4>
+        <p class="text-sm text-gray-600">32 produtos</p>
+      </div>
+
+      <div class="category-card bg-gradient-to-br from-purple-50 to-purple-100 rounded-3xl p-6 text-center col-span-2 md:col-span-1" data-category="maternidade">
+        <div class="category-icon w-20 h-20 mx-auto bg-white rounded-2xl flex items-center justify-center mb-4 shadow-md">
+          <i class="fas fa-baby-carriage text-4xl text-purple-400"></i>
+        </div>
+        <h4 class="font-display font-bold text-lg text-gray-800 mb-1">Saída Maternidade</h4>
+        <p class="text-sm text-gray-600">12 produtos</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Produtos em Destaque -->
+<section id="produtos" class="py-16 md:py-20 bg-gradient-to-b from-white to-pink-50/30">
+  <div class="container mx-auto px-4">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-12 gap-4">
+      <div>
+        <span class="inline-block bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">Mais Vendidos</span>
+        <h3 class="font-display font-bold text-3xl md:text-4xl text-gray-800 mb-2">Produtos em Destaque</h3>
+        <p class="text-gray-600">Peças selecionadas com carinho para seu bebê</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button class="filter-btn active px-5 py-2 rounded-full border-2 border-pink-300 text-sm font-semibold" data-filter="all">Todos</button>
+        <button class="filter-btn px-5 py-2 rounded-full border-2 border-gray-200 text-sm font-semibold text-gray-700 hover:border-pink-300" data-filter="bodies">Bodies</button>
+        <button class="filter-btn px-5 py-2 rounded-full border-2 border-gray-200 text-sm font-semibold text-gray-700 hover:border-pink-300" data-filter="conjuntos">Conjuntos</button>
+        <button class="filter-btn px-5 py-2 rounded-full border-2 border-gray-200 text-sm font-semibold text-gray-700 hover:border-pink-300" data-filter="pijamas">Pijamas</button>
+      </div>
+    </div>
+
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
+      <!-- Products loaded by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Por que Planeta Bebê -->
+<section id="sobre" class="py-16 md:py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12">
+      <span class="inline-block bg-blue-100 text-blue-600 px-4 py-2 rounded-full text-sm font-semibold mb-4">Nossos Diferenciais</span>
+      <h3 class="font-display font-bold text-3xl md:text-4xl text-gray-800 mb-4">Por que Planeta Bebê?</h3>
+      <p class="text-gray-600 max-w-2xl mx-auto">Cuidamos de cada detalhe para oferecer o melhor para seu pequeno</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="benefit-card bg-gradient-to-br from-green-50 to-green-100/50 rounded-3xl p-8 text-center">
+        <div class="benefit-icon w-16 h-16 mx-auto bg-white rounded-2xl flex items-center justify-center mb-4 shadow-md">
+          <i class="fas fa-leaf text-3xl text-green-500"></i>
+        </div>
+        <h4 class="font-display font-bold text-xl text-gray-800 mb-3">Algodão Orgânico</h4>
+        <p class="text-gray-600 text-sm leading-relaxed">Tecido 100% orgânico certificado, hipoalergênico e livre de químicos nocivos. Carinho para a pele sensível do seu bebê.</p>
+      </div>
+
+      <div class="benefit-card bg-gradient-to-br from-pink-50 to-pink-100/50 rounded-3xl p-8 text-center">
+        <div class="benefit-icon w-16 h-16 mx-auto bg-white rounded-2xl flex items-center justify-center mb-4 shadow-md">
+          <i class="fas fa-truck-fast text-3xl text-pink-500"></i>
+        </div>
+        <h4 class="font-display font-bold text-xl text-gray-800 mb-3">Frete Grátis</h4>
+        <p class="text-gray-600 text-sm leading-relaxed">Entrega gratuita para todo Brasil em compras acima de R$ 199. Enviamos com todo cuidado e rastreamento.</p>
+      </div>
+
+      <div class="benefit-card bg-gradient-to-br from-blue-50 to-blue-100/50 rounded-3xl p-8 text-center">
+        <div class="benefit-icon w-16 h-16 mx-auto bg-white rounded-2xl flex items-center justify-center mb-4 shadow-md">
+          <i class="fas fa-arrows-rotate text-3xl text-blue-500"></i>
+        </div>
+        <h4 class="font-display font-bold text-xl text-gray-800 mb-3">Troca Fácil</h4>
+        <p class="text-gray-600 text-sm leading-relaxed">Não serviu? Troque em até 30 dias sem burocracia. Primeira troca com frete grátis por nossa conta.</p>
+      </div>
+
+      <div class="benefit-card bg-gradient-to-br from-yellow-50 to-yellow-100/50 rounded-3xl p-8 text-center">
+        <div class="benefit-icon w-16 h-16 mx-auto bg-white rounded-2xl flex items-center justify-center mb-4 shadow-md">
+          <i class="fas fa-gift text-3xl text-yellow-600"></i>
+        </div>
+        <h4 class="font-display font-bold text-xl text-gray-800 mb-3">Presente Perfeito</h4>
+        <p class="text-gray-600 text-sm leading-relaxed">Embalagem especial para presente e cartão personalizado inclusos. Surpreenda quem você ama.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Depoimentos -->
+<section id="depoimentos" class="py-16 md:py-20 bg-gradient-to-b from-pink-50/30 to-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12">
+      <span class="inline-block bg-purple-100 text-purple-600 px-4 py-2 rounded-full text-sm font-semibold mb-4">Mamães Apaixonadas</span>
+      <h3 class="font-display font-bold text-3xl md:text-4xl text-gray-800 mb-4">O que dizem sobre nós</h3>
+      <p class="text-gray-600 max-w-2xl mx-auto">Histórias reais de carinho e confiança</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="testimonial-card bg-white rounded-3xl p-8 shadow-md">
+        <div class="flex items-center gap-4 mb-4">
+          <img src="https://i.pravatar.cc/60?img=1" alt="Mariana Silva" class="w-14 h-14 rounded-full">
+          <div>
+            <h5 class="font-bold text-gray-800">Mariana Silva</h5>
+            <div class="flex text-yellow-400 text-sm">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+        <p class="text-gray-600 leading-relaxed italic">"As roupinhas são simplesmente perfeitas! O tecido é muito macio e meu bebê fica super confortável. Já comprei várias vezes e sempre chega rapidinho."</p>
+        <p class="text-sm text-pink-400 font-semibold mt-4">Verificado <i class="fas fa-check-circle"></i></p>
+      </div>
+
+      <div class="testimonial-card bg-white rounded-3xl p-8 shadow-md">
+        <div class="flex items-center gap-4 mb-4">
+          <img src="https://i.pravatar.cc/60?img=5" alt="Juliana Costa" class="w-14 h-14 rounded-full">
+          <div>
+            <h5 class="font-bold text-gray-800">Juliana Costa</h5>
+            <div class="flex text-yellow-400 text-sm">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+        <p class="text-gray-600 leading-relaxed italic">"Comprei o kit saída maternidade e foi amor à primeira vista! A qualidade é premium mesmo. Todo mundo elogiou no hospital. Atendimento nota 10!"</p>
+        <p class="text-sm text-pink-400 font-semibold mt-4">Verificado <i class="fas fa-check-circle"></i></p>
+      </div>
+
+      <div class="testimonial-card bg-white rounded-3xl p-8 shadow-md">
+        <div class="flex items-center gap-4 mb-4">
+          <img src="https://i.pravatar.cc/60?img=9" alt="Carolina Mendes" class="w-14 h-14 rounded-full">
+          <div>
+            <h5 class="font-bold text-gray-800">Carolina Mendes</h5>
+            <div class="flex text-yellow-400 text-sm">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+        <p class="text-gray-600 leading-relaxed italic">"Tive que trocar um tamanho e foi super tranquilo. Atendimento pelo WhatsApp foi rápido e resolveram tudo. Produto chegou lindo e embalado para presente!"</p>
+        <p class="text-sm text-pink-400 font-semibold mt-4">Verificado <i class="fas fa-check-circle"></i></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="py-16 md:py-20 bg-gradient-to-r from-pink-400 via-pink-300 to-yellow-300 relative overflow-hidden">
+  <div class="star text-white/30 text-3xl absolute top-10 left-10">★</div>
+  <div class="star text-white/30 text-2xl absolute top-20 right-20">★</div>
+  <div class="star text-white/30 text-xl absolute bottom-10 left-1/4">★</div>
+  <div class="star text-white/30 text-2xl absolute bottom-20 right-1/3">★</div>
+  
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="max-w-3xl mx-auto text-center text-white">
+      <div class="bg-white/20 backdrop-blur-sm w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+        <i class="fas fa-envelope-open-heart text-4xl"></i>
+      </div>
+      <h3 class="font-display font-bold text-3xl md:text-4xl mb-4">Receba mimos e descontos para seu bebê</h3>
+      <p class="text-lg mb-8 text-white/90">Cadastre-se e ganhe 10% OFF na primeira compra + novidades exclusivas toda semana!</p>
+      <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
+        <input type="email" required placeholder="Seu melhor e-mail" class="flex-1 px-6 py-4 rounded-full text-gray-800 focus:outline-none focus:ring-4 focus:ring-white/30">
+        <button type="submit" class="bg-white text-pink-500 px-8 py-4 rounded-full font-bold hover:bg-gray-50 transition-all shadow-lg hover:shadow-xl">
+          Quero meu desconto!
+        </button>
+      </form>
+      <p class="text-sm mt-4 text-white/80"><i class="fas fa-lock mr-2"></i>Seus dados estão seguros. Não fazemos spam.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+  <div class="container mx-auto px-4">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-pink-500 flex items-center justify-center">
+            <i class="fas fa-baby text-white text-xl"></i>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-xl text-white">Planeta Bebê</h4>
+          </div>
+        <p class="text-sm text-gray-400 mb-4 leading-relaxed">Roupinhas premium em algodão orgânico, pensadas com carinho para o conforto e segurança do seu bebê.</p>
+        <div class="flex gap-3">
+          <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-500 transition-colors">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-500 transition-colors">
+            <i class="fab fa-facebook"></i>
+          </a>
+          <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-500 transition-colors">
+            <i class="fab fa-tiktok"></i>
+          </a>
+          <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-500 transition-colors">
+            <i class="fab fa-pinterest"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h5 class="font-display font-bold text-white text-lg mb-4">Institucional</h5>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Sobre nós</a></li>
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Nossa História</a></li>
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Sustentabilidade</a></li>
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Trabalhe Conosco</a></li>
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Blog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-display font-bold text-white text-lg mb-4">Ajuda</h5>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Central de Ajuda</a></li>
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Política de Troca</a></li>
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Entrega e Frete</a></li>
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Formas de Pagamento</a></li>
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Fale Conosco</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-display font-bold text-white text-lg mb-4">Contato</h5>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-start gap-2">
+            <i class="fas fa-phone text-pink-400 mt-1"></i>
+            <span>(11) 99999-9999</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <i class="fas fa-envelope text-pink-400 mt-1"></i>
+            <span>contato@planetabebe.com.br</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <i class="fas fa-clock text-pink-400 mt-1"></i>
+            <span>Seg-Sex: 9h às 18h</span>
+          </li>
+        </ul>
+        <div class="mt-6">
+          <h6 class="font-semibold text-white text-sm mb-3">Formas de Pagamento</h6>
+          <div class="flex flex-wrap gap-2">
+            <div class="bg-white rounded px-2 py-1"><i class="fab fa-cc-visa text-blue-600 text-xl"></i></div>
+            <div class="bg-white rounded px-2 py-1"><i class="fab fa-cc-mastercard text-orange-600 text-xl"></i></div>
+            <div class="bg-white rounded px-2 py-1"><i class="fab fa-cc-amex text-blue-700 text-xl"></i></div>
+            <div class="bg-white rounded px-2 py-1"><i class="fas fa-barcode text-gray-800 text-xl"></i></div>
+            <div class="bg-white rounded px-2 py-1 text-xs font-bold text-green-600">PIX</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-800 pt-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+        <p>© 2024 Planeta Bebê. Todos os direitos reservados. CNPJ: 00.000.000/0001-00</p>
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2">
+            <i class="fas fa-shield-halved text-green-500"></i>
+            <span>Site Seguro</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fas fa-lock text-green-500"></i>
+            <span>SSL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Sidebar -->
+<div id="cartSidebar" class="fixed top-0 right-0 w-full md:w-96 h-full bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300">
+  <div class="flex flex-col h-full">
+    <div class="flex items-center justify-between p-6 border-b">
+      <h3 class="font-display font-bold text-xl text-gray-800">Meu Carrinho</h3>
+      <button id="closeCart" class="text-2xl text-gray-600 hover:text-pink-400">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div id="cartItems" class="flex-1 overflow-y-auto p-6">
+      <div id="emptyCart" class="text-center py-12">
+        <i class="fas fa-shopping-bag text-6xl text-gray-200 mb-4"></i>
+        <p class="text-gray-400 font-medium">Seu carrinho está vazio</p>
+        <p class="text-sm text-gray-400 mt-2">Adicione produtos incríveis!</p>
+      </div>
+    </div>
+
+    <div id="cartFooter" class="border-t p-6 bg-gray-50 hidden">
+      <div class="space-y-3 mb-4">
+        <div class="flex justify-between text-gray-600">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="font-semibold">R$ 0,00</span>
+        </div>
+        <div class="flex justify-between text-green-600 font-medium">
+          <span>Frete</span>
+          <span id="cartShipping">Grátis</span>
+        </div>
+        <div class="flex justify-between text-xl font-bold text-gray-800 pt-3 border-t">
+          <span>Total</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+      </div>
+      <button class="btn-primary w-full text-white py-4 rounded-full font-bold text-lg mb-3">
+        Finalizar Compra
+      </button>
+      <button id="continueShoppingBtn" class="w-full text-gray-600 py-3 rounded-full font-semibold border-2 border-gray-200 hover:border-pink-300">
+        Continuar Comprando
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Overlay -->
+<div id="cartOverlay" class="hidden fixed inset-0 bg-black/50 z-40"></div>
+
+<!-- Quick View Modal -->
+<div id="quickViewModal" class="modal hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+  <div class="modal-content bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+    <div class="sticky top-0 bg-white border-b p-6 flex items-center justify-between z-10">
+      <h3 class="font-display font-bold text-2xl text-gray-800">Detalhes do Produto</h3>
+      <button id="closeQuickView" class="text-2xl text-gray-600 hover:text-pink-400">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div id="quickViewContent" class="p-6">
+      <!-- Content loaded by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- Size Guide Modal -->
+<div id="sizeGuideModal" class="modal hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+  <div class="modal-content bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+    <div class="sticky top-0 bg-white border-b p-6 flex items-center justify-between z-10">
+      <h3 class="font-display font-bold text-2xl text-gray-800">Guia de Tamanhos</h3>
+      <button id="closeSizeGuide" class="text-2xl text-gray-600 hover:text-pink-400">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="p-6">
+      <p class="text-gray-600 mb-6">Encontre o tamanho perfeito para seu bebê. Meça com uma fita métrica e compare com a tabela abaixo:</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-pink-50">
+            <tr>
+              <th class="px-4 py-3 text-left font-bold text-gray-800">Tamanho</th>
+              <th class="px-4 py-3 text-left font-bold text-gray-800">Idade</th>
+              <th class="px-4 py-3 text-left font-bold text-gray-800">Peso</th>
+              <th class="px-4 py-3 text-left font-bold text-gray-800">Altura</th>
+              <th class="px-4 py-3 text-left font-bold text-gray-800">Tórax</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y">
+            <tr class="hover:bg-gray-50">
+              <td class="px-4 py-3 font-semibold">RN</td>
+              <td class="px-4 py-3">0-1 mês</td>
+              <td class="px-4 py-3">2-4 kg</td>
+              <td class="px-4 py-3">45-50 cm</td>
+              <td class="px-4 py-3">36-40 cm</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-4 py-3 font-semibold">P</td>
+              <td class="px-4 py-3">1-3 meses</td>
+              <td class="px-4 py-3">4-6 kg</td>
+              <td class="px-4 py-3">50-56 cm</td>
+              <td class="px-4 py-3">40-44 cm</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-4 py-3 font-semibold">M</td>
+              <td class="px-4 py-3">3-6 meses</td>
+              <td class="px-4 py-3">6-8 kg</td>
+              <td class="px-4 py-3">56-62 cm</td>
+              <td class="px-4 py-3">44-48 cm</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-4 py-3 font-semibold">G</td>
+              <td class="px-4 py-3">6-9 meses</td>
+              <td class="px-4 py-3">8-10 kg</td>
+              <td class="px-4 py-3">62-68 cm</td>
+              <td class="px-4 py-3">48-52 cm</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-4 py-3 font-semibold">GG</td>
+              <td class="px-4 py-3">9-12 meses</td>
+              <td class="px-4 py-3">10-12 kg</td>
+              <td class="px-4 py-3">68-74 cm</td>
+              <td class="px-4 py-3">52-56 cm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-6 p-4 bg-blue-50 rounded-2xl">
+        <p class="text-sm text-blue-800"><i class="fas fa-info-circle mr-2"></i><strong>Dica:</strong> Em caso de dúvida entre dois tamanhos, escolha sempre o maior para garantir conforto.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toastContainer" class="fixed top-24 right-4 z-[60] space-y-3"></div>
+
+<script>
+// Products Database
+const products = [
+  {
+    id: 1,
+    name: "Body Manga Longa Algodão Orgânico Ursinho",
+    price: 49.90,
+    oldPrice: 69.90,
+    category: "bodies",
+    image: "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=500&h=500&fit=crop",
+    description: "Body em algodão orgânico 100% com estampa fofa de ursinho. Botões de pressão entre as pernas para facilitar a troca.",
+    badge: "30% OFF",
+    sizes: ["RN", "P", "M", "G"]
+  },
+  {
+    id: 2,
+    name: "Conjunto Body + Calça Nuvem Azul",
+    price: 89.90,
+    oldPrice: null,
+    category: "conjuntos",
+    image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500&h=500&fit=crop",
+    description: "Conjunto completo com body manga longa e calça em plush aveludado. Perfeito para os dias mais frescos.",
+    badge: "Novo",
+    sizes: ["P", "M", "G", "GG"]
+  },
+  {
+    id: 3,
+    name: "Pijama Macacão Estrela Suave",
+    price: 79.90,
+    oldPrice: 99.90,
+    category: "pijamas",
+    image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=500&h=500&fit=crop",
+    description: "Macacão pijama com pezinho e zíper frontal. Estampa delicada de estrelas. Ideal para noites tranquilas.",
+    badge: "Mais Vendido",
+    sizes: ["P", "M", "G"]
+  },
+  {
+    id: 4,
+    name: "Body Regata Borboleta Rosa",
+    price: 39.90,
+    oldPrice: null,
+    category: "bodies",
+    image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=500&h=500&fit=crop",
+    description: "Body regata super fresquinho com estampa de borboletas. Perfeito para o verão!",
+    badge: null,
+    sizes: ["RN", "P", "M", "G", "GG"]
+  },
+  {
+    id: 5,
+    name: "Kit Saída Maternidade Safari Completo",
+    price: 199.90,
+    oldPrice: 249.90,
+    category: "maternidade",
+    image: "maternidade.jpg",
+    description: "Kit completo com 5 peças: macacão, body, manta, touca e luvas. Bordado safari exclusivo. Embalagem para presente inclusa.",
+    badge: "Kit Premium",
+    sizes: ["RN", "P"]
+  },
+  {
+    id: 6,
+    name: "Conjunto Jardineira Jeans Sweet",
+    price: 119.90,
+    oldPrice: null,
+    category: "conjuntos",
+    image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500&h=500&fit=crop",
+    description: "Jardineira em jeans macio + camiseta listrada. Look charmoso e confortável para o dia a dia.",
+    badge: "Exclusivo",
+    sizes: ["M", "G", "GG"]
+  },
+  {
+    id: 7,
+    name: "Body Gola Laço Pérola",
+    price: 54.90,
+    oldPrice: 69.90,
+    category: "bodies",
+    image: "gola.jpg",
+    description: "Body com gola rendada e laço delicado. Sofisticação para ocasiões especiais. Manga longa.",
+    badge: "22% OFF",
+    sizes: ["P", "M", "G"]
+  },
+  {
+    id: 8,
+    name: "Pijama Fantasia kigurumi Coelinho",
+    price: 69.90,
+    oldPrice: null,
+    category: "pijamas",
+    image: "macacao.jpeg",
+    description: "Pijama 2 peças: camiseta + shorts. Estampa fofa de coelinho. Algodão leve para dormir bem.",
+    badge: null,
+    sizes: ["M", "G", "GG"]
+  }
+];
+
+// Cart State
+let cart = [];
+
+// DOM Elements
+const cartBtn = document.getElementById('cartBtn');
+const cartSidebar = document.getElementById('cartSidebar');
+const cartOverlay = document.getElementById('cartOverlay');
+const closeCart = document.getElementById('closeCart');
+const cartCount = document.getElementById('cartCount');
+const cartItems = document.getElementById('cartItems');
+const emptyCart = document.getElementById('emptyCart');
+const cartFooter = document.getElementById('cartFooter');
+const cartSubtotal = document.getElementById('cartSubtotal');
+const cartTotal = document.getElementById('cartTotal');
+const continueShoppingBtn = document.getElementById('continueShoppingBtn');
+const productsGrid = document.getElementById('productsGrid');
+const searchBtn = document.getElementById('searchBtn');
+const searchBar = document.getElementById('searchBar');
+const searchInput = document.getElementById('searchInput');
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+const closeMobileMenu = document.getElementById('closeMobileMenu');
+const quickViewModal = document.getElementById('quickViewModal');
+const closeQuickView = document.getElementById('closeQuickView');
+const sizeGuideBtn = document.getElementById('sizeGuideBtn');
+const sizeGuideModal = document.getElementById('sizeGuideModal');
+const closeSizeGuide = document.getElementById('closeSizeGuide');
+const newsletterForm = document.getElementById('newsletterForm');
+const toastContainer = document.getElementById('toastContainer');
+const filterBtns = document.querySelectorAll('.filter-btn');
+const categoryCards = document.querySelectorAll('.category-card');
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+  renderProducts(products);
+  setupEventListeners();
+});
+
+// Render Products
+function renderProducts(productsToRender) {
+  productsGrid.innerHTML = '';
+  productsToRender.forEach(product => {
+    const productCard = createProductCard(product);
+    productsGrid.appendChild(productCard);
+  });
+  setupProductCardListeners();
+}
+
+function createProductCard(product) {
+  const card = document.createElement('div');
+  card.className = 'product-card bg-white rounded-3xl overflow-hidden shadow-md';
+  card.dataset.category = product.category;
+  
+  const badgeHtml = product.badge 
+    ? `<span class="absolute top-4 left-4 bg-pink-400 text-white text-xs font-bold px-3 py-1 rounded-full z-10">${product.badge}</span>`
+    : '';
+  
+  const oldPriceHtml = product.oldPrice 
+    ? `<span class="text-gray-400 line-through text-sm">R$ ${product.oldPrice.toFixed(2).replace('.', ',')}</span>`
+    : '';
+
+  card.innerHTML = `
+    <div class="relative overflow-hidden bg-gradient-to-br from-pink-50 to-blue-50 aspect-square">
+      ${badgeHtml}
+      <button class="quick-view-btn absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-pink-400 hover:text-white transition-all z-10" data-id="${product.id}">
+        <i class="fas fa-eye"></i>
+      </button>
+      <img src="${product.image}" alt="${product.name}" class="product-image w-full h-full object-cover">
+    </div>
+    <div class="p-5">
+      <p class="text-xs text-pink-400 font-semibold uppercase mb-2">${getCategoryName(product.category)}</p>
+      <h4 class="font-display font-bold text-gray-800 mb-3 line-clamp-2 min-h-[48px]">${product.name}</h4>
+      <div class="flex items-baseline gap-2 mb-4">
+        <span class="text-2xl font-bold text-gray-800">R$ ${product.price.toFixed(2).replace('.', ',')}</span>
+        ${oldPriceHtml}
+      </div>
+      <div class="flex gap-2">
+        <button class="add-to-cart-btn flex-1 btn-primary text-white py-3 rounded-full font-semibold text-sm" data-id="${product.id}">
+          <i class="fas fa-shopping-bag mr-2"></i>Adicionar
+        </button>
+      </div>
+    </div>
+  `;
+  return card;
+}
+
+function getCategoryName(category) {
+  const names = {
+    'bodies': 'Body',
+    'conjuntos': 'Conjunto',
+    'pijamas': 'Pijama',
+    'acessorios': 'Acessório',
+    'maternidade': 'Saída Maternidade'
+  };
+  return names[category] || category;
+}
+
+// Setup Event Listeners
+function setupEventListeners() {
+  cartBtn.addEventListener('click', openCart);
+  closeCart.addEventListener('click', closeCartSidebar);
+  cartOverlay.addEventListener('click', closeCartSidebar);
+  continueShoppingBtn.addEventListener('click', closeCartSidebar);
+  
+  searchBtn.addEventListener('click', () => {
+    searchBar.classList.toggle('hidden');
+    if (!searchBar.classList.contains('hidden')) {
+      searchInput.focus();
+    }
+  });
+
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    const filtered = products.filter(p => 
+      p.name.toLowerCase().includes(query) || 
+      p.description.toLowerCase().includes(query)
+    );
+    renderProducts(filtered);
+  });
+
+  mobileMenuBtn.addEventListener('click', () => {
+    mobileMenu.classList.add('open');
+    mobileMenuOverlay.classList.remove('hidden');
+  });
+
+  closeMobileMenu.addEventListener('click', closeMobileMenuSidebar);
+  mobileMenuOverlay.addEventListener('click', closeMobileMenuSidebar);
+
+  document.querySelectorAll('.mobile-nav-link').forEach(link => {
+    link.addEventListener('click', closeMobileMenuSidebar);
+  });
+
+  closeQuickView.addEventListener('click', () => {
+    quickViewModal.classList.add('hidden');
+  });
+
+  sizeGuideBtn.addEventListener('click', () => {
+    sizeGuideModal.classList.remove('hidden');
+  });
+
+  closeSizeGuide.addEventListener('click', () => {
+    sizeGuideModal.classList.add('hidden');
+  });
+
+  quickViewModal.addEventListener('click', (e) => {
+    if (e.target === quickViewModal) {
+      quickViewModal.classList.add('hidden');
+    }
+  });
+
+  sizeGuideModal.addEventListener('click', (e) => {
+    if (e.target === sizeGuideModal) {
+      sizeGuideModal.classList.add('hidden');
+    }
+  });
+
+  newsletterForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    showToast('Cadastro realizado! Confira seu e-mail para o cupom de 10% OFF 🎉', 'success');
+    newsletterForm.reset();
+  });
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      if (filter === 'all') {
+        renderProducts(products);
+      } else {
+        const filtered = products.filter(p => p.category === filter);
+        renderProducts(filtered);
+      }
+      document.getElementById('produtos').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  categoryCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const category = card.dataset.category;
+      const filtered = products.filter(p => p.category === category);
+      renderProducts(filtered);
+      document.getElementById('produtos').scrollIntoView({ behavior: 'smooth' });
+      filterBtns.forEach(b => b.classList.remove('active'));
+      const targetBtn = document.querySelector(`.filter-btn[data-filter="${category}"]`);
+      if (targetBtn) targetBtn.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+}
+
+function setupProductCardListeners() {
+  document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const id = parseInt(e.currentTarget.dataset.id);
+      const product = products.find(p => p.id === id);
+      addToCart(product);
+    });
+  });
+
+  document.querySelectorAll('.quick-view-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const id = parseInt(e.currentTarget.dataset.id);
+      showQuickView(id);
+    });
+  });
+}
+
+function openCart() {
+  cartSidebar.classList.remove('translate-x-full');
+  cartOverlay.classList.remove('hidden');
+}
+
+function closeCartSidebar() {
+  cartSidebar.classList.add('translate-x-full');
+  cartOverlay.classList.add('hidden');
+}
+
+function closeMobileMenuSidebar() {
+  mobileMenu.classList.remove('open');
+  mobileMenuOverlay.classList.add('hidden');
+}
+
+// Cart Functions
+function addToCart(product, size = null) {
+  const existingItem = cart.find(item => item.id === product.id && item.size === size);
+  
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    cart.push({
+      ...product,
+      quantity: 1,
+      size: size || product.sizes[0]
+    });
+  }
+  
+  updateCart();
+  showToast(`${product.name} adicionado ao carrinho!`, 'success');
+  openCart();
+}
+
+function removeFromCart(id, size) {
+  cart = cart.filter(item => !(item.id === id && item.size === size));
+  updateCart();
+  showToast('Produto removido do carrinho', 'info');
+}
+
+function updateQuantity(id, size, change) {
+  const item = cart.find(item => item.id === id && item.size === size);
+  if (item) {
+    item.quantity += change;
+    if (item.quantity <= 0) {
+      removeFromCart(id, size);
+    } else {
+      updateCart();
+    }
+  }
+}
+
+function updateCart() {
+  cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+  
+  if (cart.length === 0) {
+    emptyCart.classList.remove('hidden');
+    cartFooter.classList.add('hidden');
+    cartItems.innerHTML = '<div id="emptyCart" class="text-center py-12"><i class="fas fa-shopping-bag text-6xl text-gray-200 mb-4"></i><p class="text-gray-400 font-medium">Seu carrinho está vazio</p><p class="text-sm text-gray-400 mt-2">Adicione produtos incríveis!</p></div>';
+  } else {
+    emptyCart.classList.add('hidden');
+    cartFooter.classList.remove('hidden');
+    renderCartItems();
+    updateCartTotal();
+  }
+}
+
+function renderCartItems() {
+  cartItems.innerHTML = cart.map(item => `
+    <div class="flex gap-4 pb-4 border-b mb-4">
+      <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-xl">
+      <div class="flex-1">
+        <h4 class="font-semibold text-gray-800 text-sm mb-1 line-clamp-2">${item.name}</h4>
+        <p class="text-xs text-gray-500 mb-2">Tamanho: ${item.size}</p>
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 bg-gray-100 rounded-full px-2 py-1">
+            <button class="quantity-btn w-6 h-6 flex items-center justify-center text-gray-600 hover:text-pink-400" onclick="updateQuantity(${item.id}, '${item.size}', -1)">
+              <i class="fas fa-minus text-xs"></i>
+            </button>
+            <span class="text-sm font-semibold w-6 text-center">${item.quantity}</span>
+            <button class="quantity-btn w-6 h-6 flex items-center justify-center text-gray-600 hover:text-pink-400" onclick="updateQuantity(${item.id}, '${item.size}', 1)">
+              <i class="fas fa-plus text-xs"></i>
+            </button>
+          </div>
+          <button class="text-red-400 hover:text-red-600 text-sm" onclick="removeFromCart(${item.id}, '${item.size}')">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+      <div class="text-right">
+        <p class="font-bold text-gray-800">R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateCartTotal() {
+  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  cartSubtotal.textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+  cartTotal.textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+}
+
+// Quick View
+function showQuickView(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  const oldPriceHtml = product.oldPrice 
+    ? `<span class="text-gray-400 line-through text-lg">R$ ${product.oldPrice.toFixed(2).replace('.', ',')}</span>`
+    : '';
+
+  document.getElementById('quickViewContent').innerHTML = `
+    <div class="grid md:grid-cols-2 gap-8">
+      <div>
+        <img src="${product.image}" alt="${product.name}" class="w-full rounded-2xl">
+      </div>
+      <div>
+        <span class="inline-block bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-xs font-semibold mb-3">${getCategoryName(product.category)}</span>
+        <h4 class="font-display font-bold text-2xl text-gray-800 mb-4">${product.name}</h4>
+        <div class="flex items-baseline gap-3 mb-6">
+          <span class="text-3xl font-bold text-gray-800">R$ ${product.price.toFixed(2).replace('.', ',')}</span>
+          ${oldPriceHtml}
+        </div>
+        <p class="text-gray-600 mb-6 leading-relaxed">${product.description}</p>
+        
+        <div class="mb-6">
+          <label class="block font-semibold text-gray-800 mb-3">Tamanho:</label>
+          <div class="flex gap-2 flex-wrap">
+            ${product.sizes.map((size, index) => `
+              <button class="size-option px-4 py-2 rounded-full border-2 border-gray-200 font-semibold text-sm hover:border-pink-300 ${index === 0 ? 'border-pink-400 bg-pink-50' : ''}" data-size="${size}">
+                ${size}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <button class="quick-add-to-cart btn-primary w-full text-white py-4 rounded-full font-bold text-lg mb-3" data-id="${product.id}">
+          <i class="fas fa-shopping-bag mr-2"></i>Adicionar ao Carrinho
+        </button>
+        
+        <div class="grid grid-cols-2 gap-3 text-sm text-gray-600">
+          <div class="flex items-center gap-2">
+            <i class="fas fa-truck text-pink-400"></i>
+            <span>Frete Grátis*</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fas fa-shield-halved text-green-500"></i>
+            <span>Compra Segura</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fas fa-arrows-rotate text-blue-400"></i>
+            <span>Troca Fácil</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fas fa-leaf text-green-500"></i>
+            <span>100% Orgânico</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  let selectedSize = product.sizes[0];
+  
+  document.querySelectorAll('.size-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.size-option').forEach(b => {
+        b.classList.remove('border-pink-400', 'bg-pink-50');
+        b.classList.add('border-gray-200');
+      });
+      btn.classList.remove('border-gray-200');
+      btn.classList.add('border-pink-400', 'bg-pink-50');
+      selectedSize = btn.dataset.size;
+    });
+  });
+
+  document.querySelector('.quick-add-to-cart').addEventListener('click', () => {
+    addToCart(product, selectedSize);
+    quickViewModal.classList.add('hidden');
+  });
+
+  quickViewModal.classList.remove('hidden');
+}
+
+// Toast Notification
+function showToast(message, type = 'success') {
+  const toast = document.createElement('div');
+  toast.className = 'toast bg-white rounded-2xl shadow-2xl p-4 min-w-[300px] flex items-center gap-3';
+  
+  const icon = type === 'success' 
+    ? '<div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center"><i class="fas fa-check text-green-600"></i></div>'
+    : '<div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center"><i class="fas fa-info text-blue-600"></i></div>';
+  
+  toast.innerHTML = `
+    ${icon}
+    <p class="text-gray-800 font-medium flex-1">${message}</p>
+  `;
+  
+  toastContainer.appendChild(toast);
+  
+  setTimeout(() => {
+    toast.remove();
+  }, 3000);
+}
+
+// Smooth scroll for hero CTA
+document.querySelectorAll('a[href="#produtos"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('produtos').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Make functions global for onclick handlers
+window.updateQuantity = updateQuantity;
+window.removeFromCart = removeFromCart;
+</script>
+
+</body>
+</html>
